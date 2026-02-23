@@ -1,0 +1,62 @@
+{
+  "name": "mac-ops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Mac performance CLI for system health checks and quick fixes",
+  "keywords": [
+    "macos",
+    "cli",
+    "performance",
+    "system",
+    "maintenance"
+  ],
+  "bin": {
+    "macops": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "dev": "node --loader ts-node/esm src/index.ts",
+    "start": "node dist/index.js",
+    "serve": "node dist/server.js",
+    "dev:server": "npm run build && npm run serve",
+    "dev:frontend": "cd frontend && npm run dev",
+    "deploy": "pnpm run build && pnpm run build:frontend && concurrently -n api,web -c blue,green \"pnpm run serve\" \"cd frontend && pnpm run start\"",
+    "deploy:dev": "pnpm run build && concurrently -n api,web -c blue,green \"pnpm run serve\" \"cd frontend && pnpm run dev\"",
+    "build:frontend": "cd frontend && pnpm install && pnpm run build",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.9.0",
+    "@upstash/queue": "^1.0.0",
+    "@upstash/redis": "^1.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "execa": "^9.2.0",
+    "inngest": "^3.0.0",
+    "inquirer": "^9.2.15",
+    "systeminformation": "^5.23.5",
+    "undici": "^6.19.8",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.12.12",
+    "concurrently": "^9.1.0",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.6.2",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}
